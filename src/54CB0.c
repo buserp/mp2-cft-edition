@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/cpu_item_game.h"
 
 extern u16 D_800E18D0_E24D0; //total current board spaces
 extern u8 D_800CC570_CD170[];
@@ -43,7 +44,48 @@ INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054C78_55878);
 
 INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054D3C_5593C);
 
+#if SKIP_CPU_ITEM_GAMES
+// Takes the place of func_80054DEC_559EC. 
+// Has to fit in its original 0x130 bytes.
+
+extern Process* processtop;
+extern s32 D_800E1F8C_E2B8C;
+extern s16 D_800E1F94_E2B94;
+extern s16 D_800E1F96_E2B96;
+extern s16 D_800E1F98_E2B98;
+
+// Called every frame by func_80063950_64550 in place of HuPrcVSleep. When a CPU player's
+// turn (func_800650F0_65CF0) asks for the item minigame, cancels the request and resumes
+// the turn as if the minigame had just ended.
+void SkipCpuItemGame(void) {
+    GW_PLAYER* player;
+    Process* process;
+
+    HuPrcVSleep();
+    if (D_800E1F94_E2B94 != 2 || D_800E1F8C_E2B8C != 0xD) {
+        return;
+    }
+    player = &gPlayers[GwSystem.current_player_index];
+    if (!(player->flags & 1)) {
+        return;
+    }
+
+    for (process = processtop; process != NULL; process = process->next) {
+        if (process->priority == 0xEFFF && process->sleep_time == -1) {
+            player->coins_mg_bonus = RollCpuItem(GwSystem.current_player_index);
+            D_800E1F94_E2B94 = -1;
+            D_800E1F96_E2B96 = 0;
+            D_800E1F98_E2B98 = 0;
+            process->sleep_time = 1; // HuPrcWakeup sets 0, which never wakes up
+            return;
+        }
+    }
+}
+
+__asm__(".section .text\n.org SkipCpuItemGame + 0x130");
+#else
 INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054DEC_559EC);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/54CB0", func_80054F1C_55B1C);
 

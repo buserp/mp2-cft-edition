@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/cpu_item_game.h"
 
 s16 func_80055900_56500(u8);
 void func_8004CA14_4D614(s32, s32);
@@ -95,7 +96,11 @@ void func_80063950_64550(void) {
         HuPrcVSleep();
     } while (func_8008F618_90218() != 0);
     while (1) {
+#if SKIP_CPU_ITEM_GAMES
+        SkipCpuItemGame();
+#else
         HuPrcVSleep();
+#endif
         if (D_801011FC_101DFC == 0) {
             if (D_800E1F94_E2B94 < 0) {
                 continue;
