@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/unlock_all.h"
 
 extern OSMesgQueue D_800FD3C8_FDFC8;
 void HuPrcVSleep(void);
@@ -22,7 +23,78 @@ void func_8007DCAC_7E8AC(void) {
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007DCE8_7E8E8);
 
-INCLUDE_ASM("asm/nonmatchings/7E850", func_8007DD68_7E968);
+extern u8 D_800CCFBF_CDBBF;
+extern s16 D_800CD590_CE190;
+extern u8 D_800F8C60[]; // save data
+extern u8 D_800FD420_FE020[];
+extern u8 D_800FD8A8_FE4A8[];
+
+s32 HuGetPadInserted(s16);
+s32 func_8001AEDC_1BADC(void*);
+s32 func_8001B078_1BC78(s32, void*, s16);
+void func_8000EA88_F688(s32);
+void func_800461C8_46DC8(void);
+u16 func_8007DC74_7E874(void);
+void func_8007DCE8_7E8E8(void);
+
+// Loads the save data, or resets it if it isn't valid. Returns 1 if it was reset.
+s32 func_8007DD68_7E968(void) {
+    s32 sp10;
+    s32 error;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (HuGetPadInserted(i) == 1) {
+            break;
+        }
+    }
+    if (i == 4) {
+        D_800CCFBF_CDBBF = 1;
+    }
+
+    error = 0;
+    if (D_800CD590_CE190 == 0) {
+        D_800CD590_CE190 = 1;
+        error = func_8001AEDC_1BADC(&sp10);
+        if (error != 0) {
+            D_800EB900_EC500 = 0;
+        } else {
+            D_800EB900_EC500 = 1;
+        }
+    }
+
+    if (D_800EB900_EC500 != 0) {
+        error = func_8001B078_1BC78(0, D_800F8C60, 0xC4);
+        for (i = 0; i < 4; i++) {
+            error |= func_8001B078_1BC78((u16)(i * sizeof(GW_PLAYER) + 0xC4), &gPlayers[i], sizeof(GW_PLAYER));
+        }
+        error |= func_8001B078_1BC78(0x194, &GwSystem, sizeof(GW_SYSTEM));
+        error |= func_8001B078_1BC78(0x1BC, D_800FD8A8_FE4A8, 0x12);
+        error |= func_8001B078_1BC78(0x1CE, D_800FD420_FE020, 0x12);
+    }
+
+    GwSystem.chosenMinigameIndex = 0;
+    if (error == 0) {
+        if (func_8007DC74_7E874() != func_8007DC50_7E850()) {
+            error = 1;
+        }
+    }
+    if (D_800F8C60[0] != 5 || error != 0) {
+        func_8007DCE8_7E8E8();
+    }
+
+#if UNLOCK_ALL
+    UnlockAll();
+#else
+    func_800461C8_46DC8();
+#endif
+    if (_CheckFlag(2) != 0) {
+        func_8000EA88_F688(0);
+    } else {
+        func_8000EA88_F688(1);
+    }
+    return (D_800F8C60[0] == 5) & (error != 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/7E850", func_8007DF5C_7EB5C);
 
