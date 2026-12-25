@@ -15,60 +15,60 @@
 #define MG_HOT_ROPE_JUMP           1
 #define MG_SHELL_SHOCKED           1
 #define MG_TOAD_IN_THE_BOX         1
-#define MG_MECHA_MARATHON          1
+#define MG_MECHA_MARATHON          0
 #define MG_ROLL_CALL               1
 #define MG_ABANDON_SHIP            1
 #define MG_PLATFORM_PERIL          1
-#define MG_TOTEM_POLE_POUND        1
+#define MG_TOTEM_POLE_POUND        0
 #define MG_BUMPER_BALLS            1
 #define MG_BOMBS_AWAY              1
 #define MG_TIPSY_TOURNEY           1
-#define MG_HONEYCOMB_HAVOC         1
+#define MG_HONEYCOMB_HAVOC         0
 #define MG_HEXAGON_HEAT            1
 #define MG_SKATEBOARD_SCAMPER      1
 #define MG_SLOT_CAR_DERBY          1
-#define MG_SHY_GUY_SAYS            1
-#define MG_SNEAK_N_SNORE           1
+#define MG_SHY_GUY_SAYS            0
+#define MG_SNEAK_N_SNORE           0
 #define MG_DIZZY_DANCING           1
 #define MG_TILE_DRIVER             1
 #define MG_DEEP_SEA_SALVAGE        1 // (late)
 
 // 1-vs-3: keep at least 4 that are not (late) or (locked)
 #define MG_BOWL_OVER               1
-#define MG_RAINBOW_RUN             1 // (locked)
-#define MG_CRANE_GAME              1
-#define MG_MOVE_TO_THE_MUSIC       1
+#define MG_RAINBOW_RUN             0 // (locked)
+#define MG_CRANE_GAME              0
+#define MG_MOVE_TO_THE_MUSIC       0
 #define MG_BOB_OMB_BARRAGE         1
 #define MG_LOOK_AWAY               1
 #define MG_SHOCK_DROP_OR_ROLL      1
 #define MG_LIGHTS_OUT              1
 #define MG_FILET_RELAY             1
-#define MG_ARCHERIVAL              1
+#define MG_ARCHERIVAL              0
 #define MG_QUICKSAND_CACHE         1 // (late)
 
 // 2-vs-2: keep at least 4 that are not (late) or (locked)
 #define MG_TOAD_BANDSTAND          1
 #define MG_BOBSLED_RUN             1
-#define MG_HANDCAR_HAVOC           1
+#define MG_HANDCAR_HAVOC           0
 #define MG_BALLOON_BURST           1
-#define MG_SKY_PILOTS              1
+#define MG_SKY_PILOTS              0
 #define MG_SPEED_HOCKEY            1
 #define MG_CAKE_FACTORY            1
-#define MG_DUNGEON_DASH            1 // (locked)
+#define MG_DUNGEON_DASH            0 // (locked)
 #define MG_MAGNET_CARTA            1 // (late)
-#define MG_LOONEY_LUMBERJACKS      1
-#define MG_TORPEDO_TARGETS         1
+#define MG_LOONEY_LUMBERJACKS      0
+#define MG_TORPEDO_TARGETS         0
 #define MG_DESTRUCTION_DUET        1
 
 // Battle: keep at least 4 that are not (late) or (locked)
 #define MG_GRAB_BAG                1
 #define MG_BUMPER_BALLOON_CARS     1
 #define MG_RAKIN_EM_IN             1
-#define MG_DAY_AT_THE_RACES        1
+#define MG_DAY_AT_THE_RACES        0
 #define MG_FACE_LIFT               1
 #define MG_CRAZY_CUTTERS           1
-#define MG_HOT_BOB_OMB             1
-#define MG_BOWSERS_BIG_BLAST       1
+#define MG_HOT_BOB_OMB             0
+#define MG_BOWSERS_BIG_BLAST       0
 
 // Derived values, no need to edit below
 
