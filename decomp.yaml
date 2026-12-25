@@ -10,7 +10,7 @@ versions:
 
     build_dir: "build"
     map: "build/marioparty2.map"
-    compiled_target: "build/marioparty2.z64"
+    compiled_target: "build/marioparty2_cft_edition.z64"
     elf: "build/marioparty2.elf"
 
     expected_dir: "expected/"

@@ -28,7 +28,7 @@ endif
 ### Output ###
 
 BUILD_DIR := build
-ROM       := $(BUILD_DIR)/$(TARGET).z64
+ROM       := $(BUILD_DIR)/$(TARGET)_cft_edition.z64
 ELF       := $(BUILD_DIR)/$(TARGET).elf
 LD_SCRIPT := $(TARGET).ld
 LD_MAP    := $(BUILD_DIR)/$(TARGET).map
