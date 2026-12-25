@@ -125,6 +125,14 @@ $(BUILD_DIR)/src/%.c.o: src/%.c
 	$(V)export COMPILER_PATH=tools/gcc_2.7.2 && $(CC) $(CFLAGS) $(CPPFLAGS) -I include/ -c -o $@ $<
 	@$(STRIP) $@ -N dummy-symbol-name
 
+# Convert the title screen banner to a sprite
+$(BUILD_DIR)/include/%.inc.c: images/%.png tools/png2sprite.py
+	@$(PRINT)$(GREEN)Converting image: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)
+	@mkdir -p $(shell dirname $@)
+	$(V)$(PYTHON) tools/png2sprite.py $< $@
+
+$(BUILD_DIR)/src/title_banner.c.o: $(BUILD_DIR)/include/title_banner.inc.c
+
 # Assemble .s files with modern gnu as
 $(BUILD_DIR)/asm/%.s.o: asm/%.s
 	@$(PRINT)$(GREEN)Assembling asm file: $(ENDGREEN)$(BLUE)$<$(ENDBLUE)$(ENDLINE)

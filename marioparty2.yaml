@@ -1855,4 +1855,12 @@ segments:
       - [0x417E10, data]
       - {0x418A50, type: bss, vram: 0x80105AC0, name: ovl_72_bss}
   - [0x418A50, bin] #has code?
+  - name: title_banner
+    type: code
+    start: 0x1F00000
+    vram: 0xB1F00000 # cartridge address, never loaded as is
+    exclusive_ram_id: title_banner
+    subsegments:
+      - [0x1F00000, .data, title_banner]
+  - [0x1F08000, bin]
   - [0x2000000]

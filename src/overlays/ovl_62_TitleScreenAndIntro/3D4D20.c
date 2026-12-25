@@ -1,4 +1,9 @@
 #include "common.h"
+#include "game/data.h"
+#include "game/malloc.h"
+#include "game/title_banner.h"
+
+s32 dmaRead(u8* src, u8* dest, s32 size);
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80102800_3D4D20_TitleScreenAndIntro);
 
@@ -38,7 +43,18 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80102FD8_3D54F8_TitleScreenAndIntro);
 
+#if SHOW_TITLE_BANNER
+s32 ShowTitleBanner(void);
+
+// Checks for a controller. Both ways into the title screen call this once the logo is up.
+s32 func_80103028_3D5548_TitleScreenAndIntro(void) {
+    return ShowTitleBanner();
+}
+
+__asm__(".section .text\n.org func_80103028_3D5548_TitleScreenAndIntro + 0x20");
+#else
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80103028_3D5548_TitleScreenAndIntro);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80103048_3D5568_TitleScreenAndIntro);
 
@@ -168,7 +184,51 @@ INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80105840_3D7D60_TitleScreenAndIntro);
 
+#if SHOW_TITLE_BANNER
+// Takes the place of func_80105880_3D7DA0, which nothing calls. Has to fit in its 0x170
+// bytes so that nothing after it moves.
+
+extern u8 title_banner_ROM_START[];
+extern s32 D_80111E38_3E4358_TitleScreenAndIntro; // set once the logo sprite is created
+s32 func_80068448_69048(void);
+void func_80082488_83088(s16, s16, u16);
+s16 SprCreate(s16, u16);
+s16 SprAnimRead(void*);
+void SprAnimSet(s16, s16, s16, s16);
+void SprPrioSet(s16, s16, u16);
+void SprAttrReset(s16, s16, s32);
+void SprAttrSet(s16, s16, s32);
+void SprPosSet(s16, s16, s16, s16);
+
+// Loads the banner like DataRead would and sets it up like the "Press Start" sprite.
+// Returns what func_80103028_3D5548 originally did.
+s32 ShowTitleBanner(void) {
+    void* data;
+    s16 sprite;
+
+    // the intro also calls this before it starts, when there is no logo yet
+    if (D_80111E38_3E4358_TitleScreenAndIntro != 0) {
+        dmaRead(title_banner_ROM_START, (u8*)&gArchive, 16);
+        data = HuMemMemoryAllocPerm(gArchive.count);
+        if (data != NULL) {
+            DecodeData(title_banner_ROM_START + 8, data, gArchive.count, gArchive.offsets[0]);
+            sprite = SprCreate(5, 0);
+            SprAnimSet(sprite, 0, SprAnimRead(data), 0);
+            HuMemMemoryFreePerm(data);
+            SprPrioSet(sprite, 0, 0x4803);
+            SprAttrReset(sprite, 0, 0xFFFF);
+            SprAttrSet(sprite, 0, 0x1008);
+            SprPosSet(sprite, 0, TITLE_BANNER_X, TITLE_BANNER_Y);
+            func_80082488_83088(sprite, 0, 0xFF);
+        }
+    }
+    return func_80068448_69048() != 0;
+}
+
+__asm__(".section .text\n.org ShowTitleBanner + 0x170");
+#else
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_80105880_3D7DA0_TitleScreenAndIntro);
+#endif
 
 INCLUDE_ASM("asm/nonmatchings/overlays/ovl_62_TitleScreenAndIntro/3D4D20", func_801059F0_3D7F10_TitleScreenAndIntro);
 
